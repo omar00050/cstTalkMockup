@@ -57,7 +57,6 @@
       const icons = view === 'ios' ? BARS + WIFI + BATTERY : WIFI + ASIGNAL + ABATTERY;
       screen.append(make('div', { className: 'status', innerHTML: `<span>${time(view)}</span><span>${icons}</span>` }), make('div', { className: view === 'ios' ? 'island' : 'punch' }), make('div', { className: 'home' }));
       for (const n of view === 'ios' ? [1, 2, 3, 4] : [1, 2]) root.append(make('div', { className: `key k${n}` }));
-      if (view === 'android') { const edge = make('button', { className: 'backedge', title: 'Back', onclick: () => send(view, { type: 'event', name: 'back' }) }); edge.tabIndex = -1; screen.append(edge); }
     } else {
       title = make('span', { textContent: 'ClearTalk' });
       const bar = make('div', { className: 'titlebar' }, make('img', { src: 'preview/cst-logo/iconR2.png', alt: '' }), title);
