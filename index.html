@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-view="desktop">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClearTalk mockup by devxor</title>
+<link rel="icon" href="preview/cst-logo/iconR2.png">
+<link rel="stylesheet" href="shell/shell.css">
+</head>
+<body>
+<header id="bar">
+  <div class="brand"><img src="preview/cst-logo/iconR2.png" alt=""><span><b>ClearTalk</b><small>Mockup by devxor</small></span></div>
+  <div class="views" role="tablist" aria-label="Platform">
+    <button role="tab" data-view="desktop"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Desktop</button>
+    <button role="tab" data-view="ios"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.6 5.2h2.8"/></svg>iOS</button>
+    <button role="tab" data-view="android"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="1.8"/><circle cx="12" cy="5.4" r=".6"/></svg>Android</button>
+  </div>
+  <div class="tools">
+    <details class="menu"><summary>Screens</summary><div class="sheet wide" id="screens"></div></details>
+    <details class="menu"><summary>Actions</summary><div class="sheet" id="actions"></div></details>
+    <details class="menu"><summary>Look</summary><div class="sheet" id="look"></div></details>
+    <button id="reload" title="Start over: everything goes back to the example data">Reset</button>
+    <button id="hide" title="Hide this bar (Alt+H, or a double click beside the device, brings it back)">Hide bar</button>
+  </div>
+</header>
+<main id="stage"></main>
+<div id="toast" role="status"></div>
+<script src="shell/shell.js"></script>
+</body>
+</html>

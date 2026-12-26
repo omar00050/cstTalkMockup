@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Same viewport and theme-color tags as the Next.js app (../src/app/layout.tsx). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover, user-scalable=yes, interactive-widget=resizes-content" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a1a" />
+    <title>ClearTalk</title>
+    <meta name="description" content="Chat, voice and video calls with your team, on every device." />
+    <meta name="application-name" content="ClearTalk" />
+    <meta name="author" content="devxor" />
+    <meta name="creator" content="devxor" />
+    <meta name="publisher" content="devxor" />
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="ClearTalk" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <!-- the theme the address asks for, before the first paint; src/theme/ThemeProvider.tsx takes over after mount -->
+    <script>(function () { var t = new URLSearchParams(location.search).get("theme") || "system"; var d = t === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : t; document.documentElement.setAttribute("data-theme", d); if (d === "light" || d === "dark") document.documentElement.style.colorScheme = d; })();</script>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="../cst-logo/iconR2.png"><link rel="stylesheet" href="global-aa98ff921cd4a74f6de2fd6038c658fd.css"><script>document.documentElement.dataset.look="android";</script></head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="js/__expo-metro-runtime-b6df207378fad70f7d5676de945fdb11.js" defer></script><script src="js/__common-d218327bbca206c9fcd90f4c87837562.js" defer></script><script src="js/index-b32a38fbe54ff80640ecf9b89f07ed9f.js" defer></script>
+</body>
+</html>
