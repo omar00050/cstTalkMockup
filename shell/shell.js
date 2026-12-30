@@ -11,7 +11,7 @@
     android: { width: 412, height: 915, screen: [412, 915], pad: 11 },
   };
   const SCREENS = {
-    Chats: { chats: 'Chat list', chat: 'Chat', group: 'Group chat', arabic: 'Arabic chat', family: 'Family group', 'chat-info': 'Group details' },
+    Chats: { chats: 'Chat list', chat: 'Chat', group: 'Group chat', arabic: 'Arabic chat', family: 'Family group', 'chat-info': 'Group details', video: 'Video in a chat', request: 'Message request', 'request-sent': 'Waiting for approval' },
     Calls: { calls: 'Recent calls', 'incoming-voice': 'Incoming voice call', 'incoming-video': 'Incoming video call', 'call-preview': 'Before a video call', 'call-voice': 'Voice call', 'call-video': 'Video call', 'call-group': 'Group video call', 'call-share': 'Shared screen in a call' },
     You: { contacts: 'Contacts', you: 'Menu', profile: 'Profile', saved: 'Saved messages', mentions: 'Mentions', blocked: 'Blocked' },
     Settings: { settings: 'Settings', 'settings-account': 'Account', 'settings-privacy': 'Privacy', 'settings-notifications': 'Notifications', 'settings-appearance': 'Appearance', 'settings-voicevideo': 'Calls and audio', 'settings-storage': 'Storage (phones)', 'settings-keybinds': 'Keyboard shortcuts (desktop)', 'settings-advanced': 'Advanced', 'settings-help': 'Help (desktop)', 'settings-about': 'About' },
@@ -20,7 +20,7 @@
   };
   const ONLY = { 'settings-storage': 'phone', 'settings-keybinds': 'desktop', 'settings-help': 'desktop', 'settings-account': 'desktop', 'call-preview': 'desktop', platform: 'desktop' };
   const ACTIONS = {
-    'Someone writes or calls': { message: 'New message', 'incoming-voice': 'Incoming voice call', 'incoming-video': 'Incoming video call', 'incoming-group': 'Incoming group call' },
+    'Someone writes or calls': { message: 'New message', 'incoming-voice': 'Incoming voice call', 'incoming-video': 'Incoming video call', 'incoming-group': 'Incoming group call', accept: 'They accept my request' },
     'During a call': { 'remote-share': 'They share or stop sharing', 'remote-camera': 'Their camera on or off', 'hang-up': 'They hang up' },
     'Phone buttons': { back: 'Back button (Android)' },
   };

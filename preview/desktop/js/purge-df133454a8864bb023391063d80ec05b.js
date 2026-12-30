@@ -1,1 +1,0 @@
-__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"OUTBOX_PURGE_HOOK_NAME",{enumerable:!0,get:function(){return o}}),e.registerOutboxPurge=function(n,u,c=t.registerEndSessionHook){return c(o,'before-tokens-cleared',()=>n(),u)};var t=r(d[0]);const o='outbox:purge-local-data'},1762,[1870]);
