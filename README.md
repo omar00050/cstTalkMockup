@@ -46,7 +46,8 @@ index.html?view=ios&screen=call-video&theme=light&bar=0
 | `background` | a colour, for example `%2300b140` |
 | `replies=0`, `keyboard=0` | nobody answers by themselves, no on-screen keyboard |
 
-Screens: `chats` `chat` `group` `arabic` `family` `chat-info` · `calls` `incoming-voice` `incoming-video` `call-preview`
+Screens: `chats` `chat` `group` `arabic` `family` `chat-info` `video` `request`
+`request-sent` · `calls` `incoming-voice` `incoming-video` `call-preview`
 `call-voice` `call-video` `call-group` `call-share` · `contacts` `you` `profile` `saved` `mentions` `blocked` · `settings`
 `settings-account` `settings-privacy` `settings-notifications` `settings-appearance` `settings-voicevideo`
 `settings-storage` `settings-keybinds` `settings-advanced` `settings-help` `settings-about` · `admin-dashboard`
@@ -58,6 +59,10 @@ Some screens exist on one side only, as in the app: `settings-storage` on phones
 The bare app without the frame around it is at `preview/<desktop|ios|android>/index.html?screen=…&theme=…`.
 
 ## What works
+
+The app is version **2.2.6**: the new volume bars (**Settings → Notifications** and **Voice & Video**, and in the video
+player on the desktop), **Message** on a shared contact, draft chats, requests that wait for approval, "cleared this chat
+for everyone", renaming a group with the pencil, and the day in **Seen by**.
 
 Sending text, emoji, GIFs, stickers, photos, files, voice messages and contacts; replies, reactions, editing, deleting,
 pinning, forwarding, saving, searching; people who type and answer, with read receipts; groups and their settings;
