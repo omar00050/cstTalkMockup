@@ -11,9 +11,9 @@
     android: { width: 412, height: 915, screen: [412, 915], pad: 11 },
   };
   const SCREENS = {
-    Chats: { chats: 'Chat list', chat: 'Chat', group: 'Group chat', arabic: 'Arabic chat', family: 'Family group', 'chat-info': 'Group details', video: 'Video in a chat', request: 'Message request', 'request-sent': 'Waiting for approval' },
+    Chats: { chats: 'Chat list', chat: 'Chat', group: 'Group chat', arabic: 'Arabic chat', family: 'Family group', 'chat-info': 'Group details', video: 'Video in a chat', remind: 'Remind me', request: 'Message request', 'request-sent': 'Waiting for approval' },
     Calls: { calls: 'Recent calls', 'incoming-voice': 'Incoming voice call', 'incoming-video': 'Incoming video call', 'call-preview': 'Before a video call', 'call-voice': 'Voice call', 'call-video': 'Video call', 'call-group': 'Group video call', 'call-share': 'Shared screen in a call' },
-    You: { contacts: 'Contacts', you: 'Menu', profile: 'Profile', saved: 'Saved messages', mentions: 'Mentions', blocked: 'Blocked' },
+    You: { contacts: 'Contacts', you: 'Menu', profile: 'Profile', saved: 'Saved messages', mentions: 'Mentions', reminders: 'Reminders', blocked: 'Blocked' },
     Settings: { settings: 'Settings', 'settings-account': 'Account', 'settings-privacy': 'Privacy', 'settings-notifications': 'Notifications', 'settings-appearance': 'Appearance', 'settings-voicevideo': 'Calls and audio', 'settings-storage': 'Storage (phones)', 'settings-keybinds': 'Keyboard shortcuts (desktop)', 'settings-advanced': 'Advanced', 'settings-help': 'Help (desktop)', 'settings-about': 'About' },
     'Home screen': { widgets: 'Widgets', 'widget-recent': 'Recent chats settings', 'widget-favorites': 'Choose favorites', 'widget-call': 'Choose who to call' },
     Admin: { 'admin-dashboard': 'Dashboard', 'admin-users': 'Users', 'admin-roles': 'Roles', 'admin-settings': 'Settings' },
@@ -22,7 +22,7 @@
   const ONLY = { 'settings-storage': 'phone', 'settings-keybinds': 'desktop', 'settings-help': 'desktop', 'settings-account': 'desktop', 'call-preview': 'desktop', platform: 'desktop', widgets: 'android', 'widget-recent': 'android', 'widget-favorites': 'android', 'widget-call': 'android' };
   const missing = (screen, view) => { const only = ONLY[screen]; return !!only && (only === 'phone' ? view === 'desktop' : only !== view); };
   const ACTIONS = {
-    'Someone writes or calls': { message: 'New message', 'incoming-voice': 'Incoming voice call', 'incoming-video': 'Incoming video call', 'incoming-group': 'Incoming group call', accept: 'They accept my request' },
+    'Someone writes or calls': { message: 'New message', 'incoming-voice': 'Incoming voice call', 'incoming-video': 'Incoming video call', 'incoming-group': 'Incoming group call', accept: 'They accept my request', reminder: 'A reminder goes off' },
     'During a call': { 'remote-share': 'They share or stop sharing', 'remote-camera': 'Their camera on or off', 'hang-up': 'They hang up' },
     'Phone buttons': { back: 'Back button (Android)', home: 'Home button (Android)' },
   };

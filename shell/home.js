@@ -168,7 +168,7 @@ window.makeHome = ({ screen, send, focus, toast }) => {
     if (name === 'home') { show(); return true; }
     if (!out) return false;
     if (name === 'back') { if (!page.hidden) show(); return true; }
-    if (name !== 'message' && name !== 'accept') hide();
+    if (!['message', 'accept', 'reminder'].includes(name)) hide();
     return false;
   }
   return { start, show, hide, message, action };

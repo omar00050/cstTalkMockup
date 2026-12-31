@@ -46,9 +46,9 @@ index.html?view=ios&screen=call-video&theme=light&bar=0
 | `background` | a colour, for example `%2300b140` |
 | `replies=0`, `keyboard=0` | nobody answers by themselves, no on-screen keyboard |
 
-Screens: `chats` `chat` `group` `arabic` `family` `chat-info` `video` `request`
+Screens: `chats` `chat` `group` `arabic` `family` `chat-info` `video` `remind` `request`
 `request-sent` · `calls` `incoming-voice` `incoming-video` `call-preview`
-`call-voice` `call-video` `call-group` `call-share` · `contacts` `you` `profile` `saved` `mentions` `blocked` · `settings`
+`call-voice` `call-video` `call-group` `call-share` · `contacts` `you` `profile` `saved` `mentions` `reminders` `blocked` · `settings`
 `settings-account` `settings-privacy` `settings-notifications` `settings-appearance` `settings-voicevideo`
 `settings-storage` `settings-keybinds` `settings-advanced` `settings-help` `settings-about` · `admin-dashboard`
 `admin-users` `admin-roles` `admin-settings` · `login` `signup` `forgot` `join` `platform` `terms` `privacy` `not-found` · `widgets`
@@ -61,7 +61,8 @@ The bare app without the frame around it is at `preview/<desktop|ios|android>/in
 
 ## What works
 
-The app is version **2.2.6**: the new volume bars (**Settings → Notifications** and **Voice & Video**, and in the video
+The app is version **2.2.9**: **Remind me** in a message's menu (when, up to five times, how far apart), the **Reminders** list in
+the menu, and a reminder that goes off (**Actions → A reminder goes off**, or by itself when its time comes), the new volume bars (**Settings → Notifications** and **Voice & Video**, and in the video
 player on the desktop), **Message** on a shared contact, draft chats, requests that wait for approval, "cleared this chat
 for everyone", renaming a group with the pencil, and the day in **Seen by**.
 
