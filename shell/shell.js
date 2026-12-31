@@ -15,14 +15,16 @@
     Calls: { calls: 'Recent calls', 'incoming-voice': 'Incoming voice call', 'incoming-video': 'Incoming video call', 'call-preview': 'Before a video call', 'call-voice': 'Voice call', 'call-video': 'Video call', 'call-group': 'Group video call', 'call-share': 'Shared screen in a call' },
     You: { contacts: 'Contacts', you: 'Menu', profile: 'Profile', saved: 'Saved messages', mentions: 'Mentions', blocked: 'Blocked' },
     Settings: { settings: 'Settings', 'settings-account': 'Account', 'settings-privacy': 'Privacy', 'settings-notifications': 'Notifications', 'settings-appearance': 'Appearance', 'settings-voicevideo': 'Calls and audio', 'settings-storage': 'Storage (phones)', 'settings-keybinds': 'Keyboard shortcuts (desktop)', 'settings-advanced': 'Advanced', 'settings-help': 'Help (desktop)', 'settings-about': 'About' },
+    'Home screen': { widgets: 'Widgets', 'widget-recent': 'Recent chats settings', 'widget-favorites': 'Choose favorites', 'widget-call': 'Choose who to call' },
     Admin: { 'admin-dashboard': 'Dashboard', 'admin-users': 'Users', 'admin-roles': 'Roles', 'admin-settings': 'Settings' },
     'Outside the chat': { login: 'Sign in', signup: 'Sign up', forgot: 'Forgot password', join: 'Join a group', platform: 'Downloads page', terms: 'Terms', privacy: 'Privacy policy', 'not-found': 'Page not found' },
   };
-  const ONLY = { 'settings-storage': 'phone', 'settings-keybinds': 'desktop', 'settings-help': 'desktop', 'settings-account': 'desktop', 'call-preview': 'desktop', platform: 'desktop' };
+  const ONLY = { 'settings-storage': 'phone', 'settings-keybinds': 'desktop', 'settings-help': 'desktop', 'settings-account': 'desktop', 'call-preview': 'desktop', platform: 'desktop', widgets: 'android', 'widget-recent': 'android', 'widget-favorites': 'android', 'widget-call': 'android' };
+  const missing = (screen, view) => { const only = ONLY[screen]; return !!only && (only === 'phone' ? view === 'desktop' : only !== view); };
   const ACTIONS = {
     'Someone writes or calls': { message: 'New message', 'incoming-voice': 'Incoming voice call', 'incoming-video': 'Incoming video call', 'incoming-group': 'Incoming group call', accept: 'They accept my request' },
     'During a call': { 'remote-share': 'They share or stop sharing', 'remote-camera': 'Their camera on or off', 'hang-up': 'They hang up' },
-    'Phone buttons': { back: 'Back button (Android)' },
+    'Phone buttons': { back: 'Back button (Android)', home: 'Home button (Android)' },
   };
   const THEMES = { dark: 'Dark', light: 'Light', 'dark:custom-green': 'Dark green', 'light:custom-green': 'Light green', 'dark:custom-orange': 'Dark orange', 'light:custom-orange': 'Light orange' };
   const BACKS = { '#0b0f17': 'Dark', '#eef1f6': 'Light', '#1f2a44': 'Blue', '#00b140': 'Green screen', '#000000': 'Black' };
@@ -65,7 +67,11 @@
     }
     root.append(screen);
     $('#stage').append(root);
-    devices[view] = { root, frame, notes, view, loaded: null };
+    const it = devices[view] = { root, frame, notes, view, loaded: null };
+    if (view === 'android') {
+      it.home = window.makeHome({ screen, send: (message) => send(view, message), focus: (on) => (on ? it.frame.focus() : (it.frame.blur(), window.focus())), toast });
+      screen.querySelector('.home').onclick = () => it.home.show();
+    }
     return devices[view];
   }
 
@@ -78,6 +84,7 @@
     it.loaded = state.screen;
     it.root.classList.remove('ready');
     it.notes.replaceChildren();
+    it.home?.start(state.screen);
     const query = new URLSearchParams({ screen: state.screen, theme: state.theme });
     if (!state.replies) query.set('replies', '0');
     if (!state.keyboard) query.set('keyboard', '0');
@@ -93,7 +100,7 @@
   function show(view) {
     if (view !== state.view) send(state.view, { type: 'event', name: 'hang-up' });
     state.view = view;
-    if (ONLY[state.screen] && (ONLY[state.screen] === 'phone') === (view === 'desktop')) state.screen = state.screen.startsWith('settings') ? 'settings' : state.screen === 'platform' ? 'chats' : 'call-video';
+    if (missing(state.screen, view)) state.screen = state.screen.startsWith('widget') ? 'chats' : state.screen.startsWith('settings') ? 'settings' : state.screen === 'platform' ? 'chats' : 'call-video';
     load(view);
     paint();
   }
@@ -124,9 +131,9 @@
     }
     document.querySelectorAll('#screens button').forEach((b) => {
       b.setAttribute('aria-current', String(b.dataset.screen === state.screen));
-      const only = ONLY[b.dataset.screen];
-      b.hidden = !!only && (only === 'phone') === (state.view === 'desktop');
+      b.hidden = missing(b.dataset.screen, state.view);
     });
+    document.querySelectorAll('#screens > div').forEach((box) => { box.hidden = [...box.querySelectorAll('button')].every((b) => b.hidden); });
     document.querySelectorAll('[data-for="phone"]').forEach((n) => { n.hidden = state.view === 'desktop'; });
     document.querySelectorAll('[data-for="android"]').forEach((n) => { n.hidden = state.view !== 'android'; });
     fit();
@@ -144,7 +151,7 @@
     const text = make('p', { textContent: body || '' }); text.dir = 'auto';
     node.append(picture, make('div', {}, heading, text));
     const close = () => { node.classList.add('out'); setTimeout(() => node.remove(), 260); };
-    node.onclick = () => { send(it.view, { type: 'notification-click', tag }); close(); };
+    node.onclick = () => { it.home?.hide(); send(it.view, { type: 'notification-click', tag }); close(); };
     it.notes.append(node);
     while (it.notes.children.length > 2) it.notes.firstChild.remove();
     setTimeout(close, 5200);
@@ -154,6 +161,7 @@
     if (!data || data.from !== 'cleartalk-mockup') return;
     const it = Object.values(devices).find((d) => d.frame.contentWindow === source);
     if (!it) return;
+    if (it.home?.message(data)) return;
     if (data.type === 'ready') { it.root.classList.add('ready'); clearTimeout(it.timer); }
     else if (data.type === 'statusbar') { it.background = data.background; paint(); }
     else if (data.type === 'notification' && it.view === state.view) note(it, data);
@@ -161,6 +169,13 @@
     else if (data.type === 'theme' && Object.hasOwn(THEMES, data.theme)) { state.theme = data.theme; const s = $('#theme'); if (s) s.value = data.theme; paint(); }
     else if (data.type === 'key') key(data);
   });
+
+  // at the home screen a message only moves the widgets and shows its notification; a call takes the screen
+  function act(name) {
+    const home = devices[state.view]?.home;
+    if (home?.action(name)) return;
+    send(state.view, { type: 'event', name });
+  }
 
   // ── the bar ──
   const close = () => document.querySelectorAll('details[open]').forEach((d) => { d.open = false; });
@@ -172,7 +187,7 @@
   for (const [group, items] of Object.entries(ACTIONS)) {
     const box = make('div', {}, make('h3', { textContent: group }));
     if (items.back) box.dataset.for = 'android';
-    for (const [name, label] of Object.entries(items)) box.append(make('button', { textContent: label, onclick: () => { close(); send(state.view, { type: 'event', name }); } }));
+    for (const [name, label] of Object.entries(items)) box.append(make('button', { textContent: label, onclick: () => { close(); act(name); } }));
     $('#actions').append(box);
   }
   const row = (label, control, only) => { const l = make('label', {}, label, control); if (only) l.dataset.for = only; $('#look').append(l); };

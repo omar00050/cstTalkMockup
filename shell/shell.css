@@ -24,6 +24,7 @@ summary::-webkit-details-marker { display: none; }
 .menu { position: relative; }
 .sheet { position: absolute; right: 0; top: 42px; width: 270px; max-height: calc(100vh - 80px); overflow: auto; padding: 8px; background: #151d2c; border: 1px solid #2a3650; border-radius: 12px; box-shadow: 0 18px 50px #0009; }
 .sheet.wide { width: 560px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 8px; }
+.sheet div[hidden] { display: none; }
 .sheet h3 { margin: 8px 8px 4px; font-size: 12px; font-weight: 600; color: #8d9bb4; }
 .sheet button { width: 100%; padding: 7px 8px; border: 0; border-radius: 7px; background: none; text-align: start; cursor: pointer; }
 .sheet button:hover { background: #24314a; }
@@ -119,3 +120,75 @@ summary::-webkit-details-marker { display: none; }
 #toast { position: fixed; z-index: 20; left: 50%; bottom: 26px; transform: translate(-50%, 20px); padding: 9px 16px; border-radius: 10px; background: #1d2739; border: 1px solid #33415f; opacity: 0; pointer-events: none; transition: .2s; }
 #toast.on { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .note { animation: none; } }
+
+/* the Android home screen and its widgets: sizes in dp and colours as in cst-call-service's res/ folder */
+.device { --w-back: #0e1421; --w-ink: #fff; --w-second: #99a1af; --w-new: #5cb9ea; --w-button: #26344a; --w-line: #ffffff1a; }
+.device.light { --w-back: #f3f5f7; --w-ink: #000; --w-second: #5b6472; --w-new: #176a97; --w-button: #dde3ea; --w-line: #0002; }
+.launcher, .widget-page { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; font: 14px/1.2 Roboto, "Segoe UI", system-ui, sans-serif; user-select: none; }
+.launcher[hidden], .widget-page[hidden], .launcher [hidden] { display: none; }
+.launcher { padding: 50px 14px 34px; gap: 14px; color: #fff; background: radial-gradient(120% 60% at 85% 0, #e9a27c 0, #b0667f 35%, transparent 70%), linear-gradient(170deg, #6d5a94, #2e4a7c 55%, #173250); }
+.at-home .status { color: #fff !important; }
+.at-home .home { background: #fff !important; }
+.android .home { pointer-events: auto; cursor: pointer; }
+.android .home::after { content: ""; position: absolute; inset: -9px -40px; }
+.launcher button, .widget-page button { padding: 0; border: 0; background: none; color: inherit; cursor: pointer; text-align: left; }
+.widget { flex: none; background: var(--w-back); color: var(--w-ink); border-radius: 24px; box-shadow: 0 6px 20px #0003; }
+.widget b { font-weight: 500; }
+.widget small { font-size: 13px; }
+.widget em, .launcher em { flex: none; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; background: #1f82b7; color: #fff; font: 700 12px/22px Roboto, "Segoe UI", system-ui, sans-serif; text-align: center; }
+.face { flex: none; display: grid; place-items: center; overflow: hidden; border-radius: 50%; background: #1f82b7; color: #fff; font-weight: 500; }
+.face img { width: 100%; height: 100%; object-fit: cover; }
+.w-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.w-text > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.25; }
+.w-text small { color: var(--w-second); }
+.widget small.new { color: var(--w-new); }
+.w-recent { padding: 10px 16px 8px; }
+.w-head { width: 100%; height: 40px; display: flex; align-items: center; gap: 10px; font-size: 16px; }
+.w-head img, .w-message img { width: 28px; height: 28px; padding: 2px; border-radius: 8px; background: #fff; object-fit: contain; }
+.w-head b { flex: 1; }
+.w-row { width: 100%; height: 58px; display: flex; align-items: center; gap: 12px; font-size: 15px; }
+.w-row + .w-row { border-top: 1px solid var(--w-line) !important; }
+.w-end { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; min-height: 40px; }
+.w-end small { font-size: 12px; color: var(--w-second); }
+.w-favorites { display: flex; padding: 14px 8px; }
+.w-favorites button { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.w-favorites small { max-width: 100%; padding: 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.25; }
+.w-face { position: relative; width: 72px; display: grid; place-items: center; }
+.w-face em { position: absolute; top: 0; right: 0; }
+.w-call { display: flex; gap: 8px; height: 84px; padding: 10px; }
+.w-who { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; font-size: 16px; }
+.w-voice, .w-video { width: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 18px; font-size: 12px; }
+.launcher .w-voice { background: #1f82b7; color: #fff; }
+.launcher .w-video { background: var(--w-button); }
+.w-call svg { width: 24px; height: 24px; fill: currentColor; stroke: none; }
+.w-message button { width: 100%; height: 84px; display: flex; align-items: center; justify-content: center; gap: 12px; }
+.apps { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 6px; }
+.launcher .app { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12.5px; text-shadow: 0 1px 3px #0008; }
+.app i { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; }
+.app svg { width: 26px; height: 26px; stroke-width: 2; }
+.app.own i { background: #fff; }
+.app.own img { width: 40px; }
+.dock { margin-top: auto; }
+.dock span { display: none; }
+
+/* a widget's settings */
+.widget-page { padding: 40px 0 30px; background: var(--w-back); color: var(--w-ink); font-size: 16px; }
+.widget-page h2 { margin: 24px 20px 0; font-size: 22px; font-weight: 500; }
+.widget-page p { margin: 4px 20px 0; font-size: 14px; line-height: 1.35; color: var(--w-second); }
+.widget-page .switch { height: 56px; margin: 12px 20px 0; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+.switch input { appearance: none; position: relative; width: 44px; height: 24px; margin: 0; border-radius: 12px; background: var(--w-button); cursor: pointer; transition: background .15s; }
+.switch input::after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0005; transition: left .15s; }
+.switch input:checked { background: #1f82b7; }
+.switch input:checked::after { left: 23px; }
+.widget-page > input { height: 48px; margin: 8px 20px 0; padding: 0; border: 0; border-bottom: 1px solid var(--w-second); background: none; color: inherit; font: inherit; outline: none; }
+.widget-page > input:focus { border-bottom: 2px solid #1f82b7; }
+.widget-page > input::placeholder { color: var(--w-second); }
+.widget-page .list { flex: 1; min-height: 0; overflow: auto; scrollbar-width: none; }
+.widget-page .choice { width: 100%; height: 60px; padding: 0 20px; display: flex; align-items: center; gap: 14px; }
+.choice b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400; }
+.tick { flex: none; width: 20px; height: 20px; border: 2px solid var(--w-second); border-radius: 3px; }
+.tick svg { display: none; width: 16px; height: 16px; stroke: #fff; stroke-width: 3; }
+.tick.on { border-color: #1f82b7; background: #1f82b7; }
+.tick.on svg { display: block; }
+.widget-page .done { flex: none; height: 48px; margin: 12px; border-radius: 4px; background: #1f82b7; color: #fff; text-align: center; font-weight: 500; }
+.widget-page .done:disabled { opacity: .4; cursor: default; }

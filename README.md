@@ -22,7 +22,7 @@ node serve.mjs        # http://localhost:4321, nothing to install
 | --- | --- |
 | **Desktop / iOS / Android** | Switches the platform and keeps the screen you chose |
 | **Screens** | Goes straight to any screen, in or outside the chat, and in the admin panel |
-| **Actions** | A new message, an incoming voice / video / group call, the other side shares a screen, turns the camera off or hangs up, the Android back button |
+| **Actions** | A new message, an incoming voice / video / group call, the other side shares a screen, turns the camera off or hangs up, the Android back and home buttons |
 | **Look** | Theme (dark, light, green, orange), background colour (with a green screen), device frame, automatic answers, on-screen keyboard |
 | **Reset** | Starts over with the example data |
 | **Hide bar** | Takes the bar away for pictures and videos. **Alt+H**, or a double click beside the device, brings it back |
@@ -51,10 +51,11 @@ Screens: `chats` `chat` `group` `arabic` `family` `chat-info` `video` `request`
 `call-voice` `call-video` `call-group` `call-share` · `contacts` `you` `profile` `saved` `mentions` `blocked` · `settings`
 `settings-account` `settings-privacy` `settings-notifications` `settings-appearance` `settings-voicevideo`
 `settings-storage` `settings-keybinds` `settings-advanced` `settings-help` `settings-about` · `admin-dashboard`
-`admin-users` `admin-roles` `admin-settings` · `login` `signup` `forgot` `join` `platform` `terms` `privacy` `not-found`
+`admin-users` `admin-roles` `admin-settings` · `login` `signup` `forgot` `join` `platform` `terms` `privacy` `not-found` · `widgets`
+`widget-recent` `widget-favorites` `widget-call`
 
 Some screens exist on one side only, as in the app: `settings-storage` on phones; `settings-account`,
-`settings-keybinds`, `settings-help`, `call-preview` and `platform` on the desktop.
+`settings-keybinds`, `settings-help`, `call-preview` and `platform` on the desktop; `widgets` and `widget-…` on Android.
 
 The bare app without the frame around it is at `preview/<desktop|ios|android>/index.html?screen=…&theme=…`.
 
@@ -68,6 +69,10 @@ Sending text, emoji, GIFs, stickers, photos, files, voice messages and contacts;
 pinning, forwarding, saving, searching; people who type and answer, with read receipts; groups and their settings;
 voice, video and group calls with camera, mute, screen sharing (with **Share audio** and the **quality menu** on the
 desktop), full screen for a shared screen; profile, settings and themes; sign in with any name and password.
+
+On Android, the phone's home screen with the three widgets (**Screens → Home screen → Widgets**, or the line at the
+bottom of the phone): **Recent chats**, **Favorites** and **Quick call**. A press opens the chat or starts the call, a
+new message raises the counts, and a long press (or a right click) opens a widget's settings.
 
 ## What is different from the real app
 
